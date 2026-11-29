@@ -1,0 +1,16 @@
+services:
+  web:
+    networks:
+      - default
+      - proxy
+    labels:
+      traefik.enable: "true"
+      traefik.docker.network: "${TRAEFIK_NETWORK:-proxy}"
+      traefik.http.routers.formationplus.rule: "Host(`${DOMAIN:-formation.allanot.ovh}`)"
+      traefik.http.routers.formationplus.entrypoints: websecure
+      traefik.http.routers.formationplus.tls.certresolver: "${CERT_RESOLVER:-ovh}"
+      traefik.http.services.formationplus.loadbalancer.server.port: "8080"
+networks:
+  proxy:
+    external: true
+    name: "${TRAEFIK_NETWORK:-proxy}"
