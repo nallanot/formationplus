@@ -1,0 +1,13 @@
+http:
+  routers:
+    formationplus:
+      rule: "Host(`formation.allanot.ovh`)"
+      entryPoints: [websecure]
+      tls:
+        certResolver: ovh
+      service: formationplus
+  services:
+    formationplus:
+      loadBalancer:
+        servers:
+          - url: "http://SERVER2_PRIVATE_IP:8087"
