@@ -1,0 +1,17 @@
+name: Build and publish
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  packages: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python -m py_compile app.py
+      - run: docker build -t formationplus .
+      - run: echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u "${{ github.actor }}" --password-stdin
+      - run: docker tag formationplus ghcr.io/nallanot/formationplus:latest && docker push ghcr.io/nallanot/formationplus:latest
