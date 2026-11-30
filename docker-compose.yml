@@ -23,6 +23,14 @@ services:
     depends_on:
       db:
         condition: service_healthy
+    labels:
+      traefik.enable: "true"
+      traefik.http.routers.formationplus.rule: "Host(`${DOMAIN:-formation.allanot.ovh}`)"
+      traefik.http.routers.formationplus.entrypoints: websecure
+      traefik.http.routers.formationplus.tls: "true"
+      traefik.http.routers.formationplus.tls.certresolver: "${CERT_RESOLVER:-ovh}"
+      traefik.http.routers.formationplus.service: formationplus
+      traefik.http.services.formationplus.loadbalancer.server.port: "8080"
     ports:
       - "${BIND_IP:-127.0.0.1}:${PORT:-8087}:8080"
     restart: unless-stopped
